@@ -1,0 +1,105 @@
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Bigger Chat Container */
+.chatbot-container {
+    width: 600px; /* Increased from 400px */
+    height: 80vh; /* Takes up 80% of screen height */
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-header {
+    background: #007bff;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+/* Smooth Scrolling Window */
+.chat-window {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #fff;
+    scroll-behavior: smooth;
+}
+
+/* Smooth Message Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message {
+    margin-bottom: 20px;
+    display: flex;
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+.bot-message { justify-content: flex-start; }
+.user-message { justify-content: flex-end; }
+
+.message-bubble {
+    padding: 12px 18px;
+    border-radius: 18px;
+    max-width: 85%;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.bot-message .message-bubble { 
+    background: #f1f0f0; 
+    color: #1c1e21; 
+    border-bottom-left-radius: 4px;
+}
+
+.user-message .message-bubble { 
+    background: #007bff; 
+    color: white; 
+    border-bottom-right-radius: 4px;
+}
+
+.input-container {
+    display: flex;
+    padding: 20px;
+    border-top: 1px solid #eee;
+    background: white;
+}
+
+#user-input {
+    flex: 1;
+    border: 1px solid #ccd0d5;
+    border-radius: 25px;
+    padding: 12px 20px;
+    outline: none;
+    font-size: 15px;
+    transition: border 0.2s;
+}
+
+#user-input:focus { border-color: #007bff; }
+
+#send-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 0 25px;
+    border-radius: 25px;
+    margin-left: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#send-btn:hover { background: #0056b3; }
